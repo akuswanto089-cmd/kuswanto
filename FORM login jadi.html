@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Pendakian Gunung Gede</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      animation: fadeSlideUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-container h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .login-container input:focus {
+      border-color: #4facfe;
+      box-shadow: 0 0 6px rgba(79, 172, 254, 0.5);
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      background: #4facfe;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-container button:hover {
+      background: #3b8ef5;
+      transform: translateY(-2px);
+    }
+
+    .login-container a {
+      display: block;
+      margin-top: 15px;
+      font-size: 14px;
+      text-decoration: none;
+      color: #4facfe;
+    }
+
+    .login-container a:hover {
+      color: #00c6ff;
+    }
+
+    /* Ripple Effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      background: rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form onsubmit="return goToHome(event)">
+      <input type="text" placeholder="Username atau Email" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit" id="loginBtn">Login</button>
+      <a href="#">Lupa Password?</a>
+    </form>
+  </div>
+
+  <script>
+    // Ripple effect
+    const btn = document.getElementById("loginBtn");
+    btn.addEventListener("click", function(e) {
+      const circle = document.createElement("span");
+      circle.classList.add("ripple");
+      const rect = btn.getBoundingClientRect();
+      circle.style.width = circle.style.height = Math.max(rect.width, rect.height) + "px";
+      circle.style.left = e.clientX - rect.left - circle.offsetWidth / 2 + "px";
+      circle.style.top = e.clientY - rect.top - circle.offsetHeight / 2 + "px";
+      btn.appendChild(circle);
+      setTimeout(() => circle.remove(), 600);
+    });
+
+    // Redirect ke home.html
+    function goToHome(e) {
+      e.preventDefault();
+      window.location.href = "home.html";
+      return false;
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendakian Gunung Gede</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      color: #333;
+    }
+
+    header {
+      background: url('https://upload.wikimedia.org/wikipedia/commons/3/3c/Mount_Gede_from_Cibodas.JPG') center/cover no-repeat;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+
+    header h1 {
+      font-size: 42px;
+    }
+
+    nav {
+      background: #4facfe;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffe600;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    section h2 {
+      color: #4facfe;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pendakian Gunung Gede</h1>
+  </header>
+
+  <nav>
+    <a href="#">Beranda</a>
+    <a href="#">Rute</a>
+    <a href="#">Tips</a>
+    <a href="#">Kontak</a>
+  </nav>
+
+  <section>
+    <h2>Tentang Gunung Gede</h2>
+    <p>
+      Gunung Gede (2.958 mdpl) terletak di Jawa Barat dan merupakan bagian dari Taman Nasional Gunung Gede Pangrango.  
+      Gunung ini populer di kalangan pendaki karena keindahan alam, kawah aktif, dan jalur pendakian yang menantang.
+    </p>
+
+    <h2>Rute Pendakian</h2>
+    <p>
+      Jalur populer menuju puncak adalah melalui <b>Cibodas</b>, <b>Gunung Putri</b>, dan <b>Selabintana</b>.  
+      Setiap jalur memiliki tantangan dan pemandangan khas tersendiri.
+    </p>
+
+    <h2>Tips Pendakian</h2>
+    <ul>
+      <li>Persiapkan fisik sebelum mendaki.</li>
+      <li>Bawa perlengkapan pendakian yang memadai.</li>
+      <li>Patuhi aturan taman nasional.</li>
+      <li>Jaga kebersihan dan jangan buang sampah sembarangan.</li>
+    </ul>
+  </section>
+
+  <footer>
+    &copy; 2025 Website Pendakian Gunung Gede | Dibuat dengan ❤️
+  </footer>
+</body>
+</html>
+
+
